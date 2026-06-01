@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Light Image Loader (3GB RAM Friendly)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #00adb5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #007c82;
+        }
+        #result-box {
+            margin-top: 30px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            display: none;
+        }
+        .loader {
+            display: none;
+            color: #00adb5;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>⚡ Ultra-Light Image Searcher</h2>
+    <p>3GB RAM par bhi super fast chalega. Koi heavy AI model nahi!</p>
+    
+    <input type="text" id="promptInput" placeholder="Jaise: cyberpunk city, cute cat, space travel...">
+    <br>
+    <button onclick="loadImage()">Fetch Image</button>
+
+    <div id="result-box">
+        <p class="loader" id="loaderText">Searching high-quality real image...</p>
+        <img id="outputImage" src="" alt="Generated Visual">
+    </div>
+</div>
+
+<script>
+function loadImage() {
+    const prompt = document.getElementById('promptInput').value;
+    const loader = document.getElementById('loaderText');
+    const img = document.getElementById('outputImage');
+
+    if (!prompt) {
+        alert("Pehle kuch likho toh sahi bhai!");
+        return;
+    }
+
+    // Loader dikhao aur purani image chupao
+    loader.style.display = "block";
+    img.style.display = "none";
+
+    // Unsplash Source ka use karke bina kisi token/key ke direct real image uthana
+    // Yeh query ke hisab se hamesha real aur fresh image nikal kar deta hai
+    const formattedPrompt = encodeURIComponent(prompt);
+    const imageUrl = `https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=80&sig=${Math.floor(Math.random() * 1000)}`; 
+    
+    // Alag alag random images ke liye direct keyword search format:
+    const finalUrl = `https://source.unsplash.com/featured/800x600/?${formattedPrompt}`;
+
+    // Image element ko update karna
+    img.src = finalUrl;
+
+    // Jab image poori tarah browser mein load ho jaye
+    img.onload = function() {
+        loader.style.display = "none";
+        img.style.display = "inline-block";
+    };
+
+    // Agar image load na ho paye (offline ya koi aur wajah)
+    img.onerror = function() {
+        loader.style.display = "none";
+        alert("Image nahi mil payi. Kuch aur search karke dekhein!");
+    };
+}
+</script>
+
+</body>
+</html>
